@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# npm hygiene (never commit token-bearing npmrc)
+.npmrc.local
+
+# uploads and runtime artifacts
+api/uploads/*
+!api/uploads/.gitkeep
+
+# build output
+api/dist/
+web/.next/
+web/out/
+
+# logs and caches
+*.log
+npm-debug.log*
+.vite/
+coverage/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.~lock.*

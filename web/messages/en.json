@@ -30,8 +30,13 @@
     "footer": "Educational project - all data is demo data."
   },
   "auth": {
-    "loginTitle": "Log in",
-    "signupTitle": "Create an account",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to your account to continue",
+    "signupTitle": "Create your account",
+    "signupSubtitle": "Get started — it only takes a minute",
+    "businessSection": "Business profile",
+    "brandTagline": "Smart invoicing for Saudi freelancers and small businesses. VAT-ready, Arabic-first.",
+    "brandFooter": "Secure · Arabic RTL · 15% VAT · Phase-1 QR",
     "email": "Email",
     "password": "Password",
     "passwordHint": "At least 8 characters",
@@ -65,7 +70,8 @@
     "chartTitle": "Monthly billing",
     "chartBilled": "Billed",
     "chartCollected": "Collected",
-    "recentTitle": "Recent invoices"
+    "recentTitle": "Recent invoices",
+    "viewAll": "View all"
   },
   "customers": {
     "title": "Customers",

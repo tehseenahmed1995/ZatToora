@@ -1,33 +1,68 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { LayoutDashboard, Users, Package, FileText } from 'lucide-react';
+import { LayoutDashboard, Users, Package, FileText, ChevronRight } from 'lucide-react';
 import LocaleSwitch from './LocaleSwitch';
 import LogoutButton from './LogoutButton';
 
-/** App navigation. Icons are non-directional; the logout chevron mirrors
- * with rtl:rotate-180 (blueprint section 14 icon rules). */
 export default function Sidebar({ locale, appName }: { locale: string; appName: string }) {
   const t = useTranslations('nav');
+  const pathname = usePathname();
+
   const items = [
     { href: `/${locale}/dashboard`, label: t('dashboard'), Icon: LayoutDashboard },
     { href: `/${locale}/customers`, label: t('customers'), Icon: Users },
-    { href: `/${locale}/products`, label: t('products'), Icon: Package },
-    { href: `/${locale}/invoices`, label: t('invoices'), Icon: FileText },
+    { href: `/${locale}/products`,  label: t('products'),  Icon: Package },
+    { href: `/${locale}/invoices`,  label: t('invoices'),  Icon: FileText },
   ];
+
   return (
-    <aside className="flex w-full shrink-0 flex-col gap-4 border-e border-slate-200 bg-white p-4 md:h-dvh md:w-64">
-      <Link href={`/${locale}/dashboard`} className="text-lg font-bold text-brand-700">
-        {appName}
-      </Link>
-      <nav className="flex flex-col gap-1" aria-label={t('dashboard')}>
-        {items.map(({ href, label, Icon }) => (
-          <Link key={href} href={href} className="rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-brand-50">
-            <Icon aria-hidden size={16} className="me-2 inline-block" />
-            {label}
-          </Link>
-        ))}
+    <aside className="flex w-full shrink-0 flex-col border-e border-slate-100 bg-white md:h-dvh md:w-64 print:hidden">
+      {/* Logo */}
+      <div className="flex h-16 items-center border-b border-slate-100 px-5">
+        <Link href={`/${locale}/dashboard`} className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+            <FileText size={16} aria-hidden />
+          </div>
+          <span className="text-sm font-bold text-slate-900">{appName}</span>
+        </Link>
+      </div>
+
+      {/* Nav */}
+      <nav className="flex flex-col gap-0.5 p-3 grow" aria-label="main navigation">
+        {items.map(({ href, label, Icon }) => {
+          const active = pathname.startsWith(href);
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-100
+                ${active
+                  ? 'bg-brand-50 text-brand-700'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
+            >
+              <Icon
+                aria-hidden
+                size={18}
+                className={active ? 'text-brand-600' : 'text-slate-400 group-hover:text-slate-600'}
+              />
+              <span className="grow">{label}</span>
+              {active && (
+                <ChevronRight
+                  size={14}
+                  aria-hidden
+                  className="text-brand-400 rtl:rotate-180"
+                />
+              )}
+            </Link>
+          );
+        })}
       </nav>
-      <div className="mt-auto flex flex-col gap-2">
+
+      {/* Bottom */}
+      <div className="border-t border-slate-100 p-3 space-y-1">
         <LocaleSwitch label={t('language')} />
         <LogoutButton label={t('logout')} locale={locale} />
       </div>

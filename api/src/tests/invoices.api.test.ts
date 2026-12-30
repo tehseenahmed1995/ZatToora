@@ -35,7 +35,9 @@ suite('invoices API (integration)', () => {
     city: 'الرياض',
   });
 
-  const issueBody = { issueDate: '2026-06-15T09:00:00Z', dueDate: '2026-07-15T09:00:00Z' };
+  // Due date far in the future keeps the read-time Overdue derivation out of
+  // this flow; overdue behavior has its own dedicated test below.
+  const issueBody = { issueDate: '2026-06-15T09:00:00Z', dueDate: '2099-07-15T09:00:00Z' };
   const draftLines = [
     { description: 'استشارة', quantity: 10, unitPrice: 12000, discount: 0, vatRate: 15 },
   ];

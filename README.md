@@ -1,4 +1,10 @@
-# PromptToInvoice KSA (ZatToora)
+# PromptToInvoice KSA — ZatToora
+
+[![CI](https://github.com/tehseenahmed1995/ZatToora/actions/workflows/ci.yml/badge.svg)](https://github.com/tehseenahmed1995/ZatToora/actions/workflows/ci.yml)
+[![Node 20](https://img.shields.io/badge/node-20-green?logo=node.js)](https://nodejs.org)
+[![Next.js 14](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?logo=typescript)](https://www.typescriptlang.org)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-green?logo=mongodb)](https://www.mongodb.com/atlas)
 
 AI-ready Saudi invoicing platform for small businesses: Arabic-RTL-first web
 app + separate Express API over MongoDB Atlas, implementing 15% VAT in

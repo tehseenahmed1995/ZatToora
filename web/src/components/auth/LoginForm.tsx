@@ -28,8 +28,8 @@ export default function LoginForm({ locale }: { locale: string }) {
     setServerCode(null);
     try {
       await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify(values) });
-      router.push(`/${locale}/dashboard`);
       router.refresh();
+      router.push(`/${locale}/dashboard`);
     } catch (err) {
       setServerCode(err instanceof ApiError ? err.code : 'network');
     }

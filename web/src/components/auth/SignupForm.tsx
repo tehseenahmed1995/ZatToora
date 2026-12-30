@@ -40,8 +40,8 @@ export default function SignupForm({ locale }: { locale: string }) {
     setServerFields({});
     try {
       await apiFetch('/auth/register', { method: 'POST', body: JSON.stringify(values) });
-      router.push(`/${locale}/dashboard`);
       router.refresh();
+      router.push(`/${locale}/dashboard`);
     } catch (err) {
       if (err instanceof ApiError) {
         setServerCode(err.code);
